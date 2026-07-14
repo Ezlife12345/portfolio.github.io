@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geron V. Corpuz — Engineering Drawing Set</title>
+    <meta name="description" content="Geron Vincent A. Corpuz — BS Computer Engineering graduate specializing in IT support, networking, and hardware troubleshooting. Available for entry-level deployment.">
+    <meta property="og:title" content="Geron V. Corpuz — Engineering Drawing Set">
+    <meta property="og:description" content="BS Computer Engineering graduate — IT support, networking & hardware troubleshooting. Dean's Lister, Ifugao State University.">
+    <meta property="og:type" content="profile">
+    <meta name="theme-color" content="#0a2540">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjE2IiBmaWxsPSIjMGEyNTQwIi8+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNmNmQ5NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNTAiIHk9IjY4IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmY1YTNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5HPC90ZXh0Pjwvc3ZnPgo=">
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blueprint: #0a2540;
+            --blueprint-mid: #12395c;
+            --line: #3f6d94;
+            --line-bright: #7fb2df;
+            --paper: #eef4fa;
+            --paper-dim: #93add0;
+            --accent: #ff5a3c;
+            --grid-rgb: 127,178,223;
+            --panel-rgb: 10,37,64;
+            --font-display: 'Big Shoulders Display', sans-serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-data: 'IBM Plex Mono', monospace;
+            --hairline-1: rgba(var(--grid-rgb), 0.35);
+            --hairline-2: rgba(var(--grid-rgb), 0.25);
+            --hairline-3: rgba(var(--grid-rgb), 0.14);
+            --hairline-4: rgba(var(--grid-rgb), 0.06);
+        }
+        [data-theme="diazo"] {
+            --blueprint: #f3ead2;
+            --blueprint-mid: #ece0c0;
+            --line: #8a6f3d;
+            --line-bright: #6b4423;
+            --paper: #2b2013;
+            --paper-dim: #6b5636;
+            --accent: #c1432a;
+            --grid-rgb: 138,111,61;
+            --panel-rgb: 243,234,210;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--blueprint);
+            color: var(--paper);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            background-image:
+                linear-gradient(var(--hairline-3) 1px, transparent 1px),
+                linear-gradient(90deg, var(--hairline-3) 1px, transparent 1px),
+                linear-gradient(var(--hairline-4) 1px, transparent 1px),
+                linear-gradient(90deg, var(--hairline-4) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+            background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+            overflow-x: hidden;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+        }
+
+        .skip-link {
+            position: absolute; left: -9999px; top: 0;
+            background: var(--accent); color: var(--blueprint);
+            padding: 0.9rem 1.25rem; font-family: var(--font-data); font-weight: 700; font-size: 0.85rem;
+            z-index: 10001; border-radius: 0 0 6px 0;
+        }
+        .skip-link:focus { left: 0; }
+
+        a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        .sheet-frame {
+            position: fixed; inset: 10px; border: 1px solid var(--hairline-1);
+            pointer-events: none; z-index: 5;
+        }
+        .crop-mark { position: fixed; width: 16px; height: 16px; pointer-events: none; z-index: 6; opacity: 0.55; }
+        .crop-mark::before, .crop-mark::after { content: ''; position: absolute; background: var(--line-bright); }
+        .crop-mark::before { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+        .crop-mark::after { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+        .cm-tl { top: 4px; left: 4px; } .cm-tr { top: 4px; right: 4px; }
+        .cm-bl { bottom: 4px; left: 4px; } .cm-br { bottom: 4px; right: 4px; }
+
+        .progress-rail { position: sticky; top: 0; height: 3px; width: 100%; background: var(--hairline-3); z-index: 1001; }
+        .progress-fill { height: 100%; width: 0%; background: var(--accent); }
+
+        .title-block {
+            position: sticky; top: 3px; z-index: 1000;
+            display: flex; align-items: stretch; flex-wrap: nowrap;
+            background: rgba(var(--panel-rgb), 0.92); backdrop-filter: blur(10px);
+            border-bottom: 3px double var(--line);
+            font-family: var(--font-data);
+        }
+        .tb-cell {
+            display: flex; flex-direction: column; justify-content: center; gap: 2px;
+            padding: 0.6rem 1.25rem; border-right: 1px solid var(--hairline-2);
+            text-decoration: none; color: var(--paper); white-space: nowrap;
+        }
+        .tb-label { font-size: 0.62rem; letter-spacing: 0.12em; color: var(--paper-dim); text-transform: uppercase; }
+        .tb-value { font-size: 0.85rem; font-weight: 700; }
+        .tb-nav { display: flex; overflow-x: auto; flex: 1; }
+        .tb-sheet { position: relative; }
+        .tb-num { font-size: 0.85rem; font-weight: 700; color: var(--paper-dim); }
+        .tb-name { font-size: 0.7rem; color: var(--paper-dim); }
+        .tb-sheet:hover .tb-num, .tb-sheet:hover .tb-name { color: var(--paper); }
+        .tb-sheet.is-active .tb-num { color: var(--accent); }
+        .tb-sheet.is-active .tb-name { color: var(--paper); }
+        .tb-sheet.is-active::after {
+            content: ''; position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0;
+            height: 2px; background: var(--accent);
+        }
+        .tb-btn {
+            background: none; border: none; border-right: 1px solid var(--hairline-2);
+            color: var(--paper-dim); font-family: var(--font-data); font-size: 0.8rem;
+            cursor: pointer; display: flex; align-items: center; gap: 0.4rem;
+        }
+        .tb-btn:hover { color: var(--paper); }
+        .tb-hire {
+            display: flex; align-items: center; padding: 0 1.25rem;
+            background: var(--accent); color: var(--blueprint); font-weight: 700;
+            font-size: 0.85rem; text-decoration: none; letter-spacing: 0.03em;
+        }
+        .tb-hire:hover { filter: brightness(1.1); }
+
+        main { max-width: 1400px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem) 2rem; }
+
+        .sheet { padding-top: 2.5rem; }
+        .sheet-eyebrow {
+            display: flex; align-items: center; gap: 1rem;
+            font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.18em;
+            color: var(--paper-dim); text-transform: uppercase; margin-bottom: 1.25rem;
+        }
+        .sheet-eyebrow::before, .sheet-eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--hairline-2); }
+        .sheet-title {
+            font-family: var(--font-display); font-weight: 800;
+            font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+            text-transform: uppercase; letter-spacing: 0.01em;
+            margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--hairline-2);
+        }
+
+        .hero-grid {
+            display: grid; grid-template-columns: 1fr 380px; gap: 3rem;
+            background: var(--blueprint-mid); border: 1px solid var(--line);
+            padding: clamp(1.5rem, 4vw, 3rem); border-radius: 4px;
+        }
+        .status-tag {
+            display: inline-block; font-family: var(--font-data); font-size: 0.78rem;
+            letter-spacing: 0.08em; color: var(--accent); border: 1px solid var(--accent);
+            padding: 0.25rem 0.8rem; border-radius: 2px; margin-bottom: 1.25rem;
+        }
+        .hero-title {
+            font-family: var(--font-display); font-weight: 900;
+            font-size: clamp(2.1rem, 6vw, 4rem); line-height: 1; text-transform: uppercase;
+            margin-bottom: 0.75rem; letter-spacing: 0.005em;
+        }
+        .hero-subtitle { font-family: var(--font-data); font-size: 0.95rem; color: var(--paper-dim); margin-bottom: 1.75rem; }
+        .hero-list { list-style: none; margin-bottom: 1.75rem; max-width: 60ch; }
+        .hero-list li { position: relative; padding-left: 1.3rem; margin-bottom: 0.6rem; color: var(--paper-dim); font-size: 0.98rem; }
+        .hero-list li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); }
+
+        .stat-strip { display: flex; gap: 2.25rem; flex-wrap: wrap; margin: 0 0 2rem; padding: 1.25rem 0; border-top: 1px solid var(--hairline-2); border-bottom: 1px solid var(--hairline-2); }
+        .stat { display: flex; flex-direction: column; }
+        .stat-num-wrap { font-family: var(--font-display); font-weight: 800; font-size: 2.1rem; color: var(--accent); line-height: 1; }
+        .stat-label { font-family: var(--font-data); font-size: 0.68rem; color: var(--paper-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.35rem; }
+
+        .schematic-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .schematic-svg { width: 100%; min-width: 640px; height: auto; display: block; }
+        .schematic-svg .trace { fill: none; stroke: var(--line-bright); stroke-width: 2; }
+        .schematic-svg .junction { fill: var(--accent); }
+        .schematic-svg .node-center { fill: rgba(var(--panel-rgb), 0.6); stroke: var(--paper); stroke-width: 1.5; }
+        .schematic-svg .node-callout { fill: rgba(var(--panel-rgb), 0.6); stroke: var(--line); stroke-width: 1.5; transition: stroke 0.15s; }
+        .schematic-svg .label-main { fill: var(--paper); font-family: var(--font-data); font-weight: 700; transition: fill 0.15s; }
+        .schematic-svg .label-sub { fill: var(--paper-dim); font-family: var(--font-data); letter-spacing: 0.02em; }
+        .schematic-svg .callout:hover .node-callout { stroke: var(--accent); }
+        .schematic-svg .callout:hover .label-main { fill: var(--accent); }
+        .scroll-hint { display: none; font-family: var(--font-data); font-size: 0.7rem; color: var(--paper-dim); margin-top: 0.5rem; letter-spacing: 0.05em; }
+
+        .order-card { background: var(--blueprint); border: 1px solid var(--line); border-radius: 4px; padding: 1.75rem; height: fit-content; }
+        .order-status { display: flex; align-items: center; gap: 10px; font-family: var(--font-data); color: var(--line-bright); margin-bottom: 0.75rem; font-size: 0.85rem; }
+        .status-dot { width: 9px; height: 9px; background: var(--line-bright); border-radius: 50%; box-shadow: 0 0 8px var(--line-bright); animation: pulse 2s infinite; flex-shrink: 0; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        .order-clock { font-family: var(--font-data); font-size: 0.75rem; color: var(--paper-dim); letter-spacing: 0.05em; margin-bottom: 1.5rem; }
+        .order-heading { font-family: var(--font-data); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--paper-dim); text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--hairline-2); }
+
+        dl.order-info { display: grid; grid-template-columns: auto 1fr; row-gap: 0.85rem; column-gap: 1rem; margin-bottom: 1.75rem; font-family: var(--font-data); font-size: 0.85rem; }
+        dl.order-info dt { color: var(--paper-dim); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; align-self: center; }
+        dl.order-info dd { text-align: right; word-break: break-word; }
+        dl.order-info a { color: var(--paper); text-decoration: none; border-bottom: 1px dotted var(--paper-dim); }
+        dl.order-info a:hover, dl.order-info a:focus-visible { color: var(--accent); border-color: var(--accent); }
+        .dd-with-btn { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap; }
+        .copy-btn {
+            background: none; border: 1px solid var(--line); color: var(--paper-dim);
+            font-family: var(--font-data); font-size: 0.68rem; padding: 0.15rem 0.45rem;
+            border-radius: 2px; cursor: pointer; line-height: 1.4;
+        }
+        .copy-btn:hover, .copy-btn:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+        .cta-stamp {
+            display: block; text-align: center; font-family: var(--font-data); font-weight: 700;
+            font-size: 0.9rem; letter-spacing: 0.05em; color: var(--accent);
+            border: 2px dashed var(--accent); border-radius: 4px; padding: 0.9rem;
+            text-decoration: none; transform: rotate(-1.5deg); transition: transform 0.15s, background 0.15s, color 0.15s;
+        }
+        .cta-stamp:hover { transform: rotate(0deg); background: var(--accent); color: var(--blueprint); }
+
+        .order-actions { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+        .ghost-btn {
+            background: none; border: 1px solid var(--line); color: var(--paper);
+            font-family: var(--font-data); font-size: 0.8rem; padding: 0.65rem; border-radius: 4px;
+            cursor: pointer; text-align: center;
+        }
+        .ghost-btn:hover, .ghost-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+        .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 1rem; }
+        table.spec-table { width: 100%; border-collapse: collapse; background: var(--blueprint-mid); }
+        table.spec-table th, table.spec-table td { padding: 1.1rem 1.4rem; text-align: left; vertical-align: top; }
+        table.spec-table thead th { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-dim); border-bottom: 3px double var(--line); }
+        table.spec-table tbody th { font-family: var(--font-data); font-size: 0.9rem; color: var(--paper); width: 260px; border-right: 1px solid var(--hairline-2); font-weight: 600; }
+        table.spec-table tbody tr:not(:last-child) th, table.spec-table tbody tr:not(:last-child) td { border-bottom: 1px solid var(--hairline-2); }
+
+        ul.tag-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        ul.tag-list li { font-family: var(--font-data); font-size: 0.82rem; color: var(--paper); border: 1px solid var(--line); padding: 0.32rem 0.7rem; border-radius: 2px; }
+
+        .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem 2rem; }
+        .fig-card { position: relative; border: 1px solid var(--line); background: var(--blueprint-mid); border-radius: 4px; padding: 2rem 1.75rem 1.75rem; }
+        .fig-tag { position: absolute; top: -1px; left: 1.5rem; transform: translateY(-50%); background: var(--blueprint); border: 1px solid var(--line); color: var(--accent); font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.1em; padding: 0.2rem 0.6rem; }
+        .fig-title { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .fig-meta { font-family: var(--font-data); color: var(--line-bright); font-size: 0.82rem; margin-bottom: 1.1rem; }
+        .fig-card p { color: var(--paper-dim); font-size: 0.94rem; margin-bottom: 0.75rem; }
+        .fig-card p.fig-highlight { color: var(--paper); font-weight: 600; }
+        .fig-card p:last-child { margin-bottom: 0; }
+
+        .edu-card { border: 1px solid var(--line); background: var(--blueprint-mid); border-radius: 4px; padding: 1.75rem; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; margin-bottom: 2.5rem; }
+        .edu-block .edu-title { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; text-transform: uppercase; margin-bottom: 0.3rem; }
+        .edu-block .edu-meta { font-family: var(--font-data); color: var(--line-bright); font-size: 0.85rem; }
+
+        .stamp-group-title { font-family: var(--font-data); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--paper-dim); text-transform: uppercase; margin-bottom: 1.25rem; }
+        .stamp-grid { display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 3rem; }
+        .stamp {
+            --rot: 0deg;
+            width: 148px; height: 148px; border-radius: 50%; border: 3px double var(--accent);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+            color: var(--accent); font-family: var(--font-data); transform: rotate(var(--rot));
+            opacity: 0.88; padding: 1rem; transition: transform 0.18s, opacity 0.18s;
+        }
+        .stamp:hover { transform: rotate(0deg) scale(1.06); opacity: 1; }
+        .stamp-top, .stamp-bottom { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper-dim); }
+        .stamp-main { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; line-height: 1.25; margin: 0.35rem 0; color: var(--accent); }
+        .stamp--rect { border-radius: 6px; width: 190px; height: 110px; border-style: dashed; }
+
+        .site-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--hairline-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+        .rev-history-title { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--paper-dim); text-transform: uppercase; margin-bottom: 0.6rem; }
+        table.rev-table { border-collapse: collapse; font-family: var(--font-data); font-size: 0.8rem; }
+        table.rev-table th, table.rev-table td { padding: 0.35rem 0.9rem 0.35rem 0; text-align: left; color: var(--paper-dim); }
+        table.rev-table th { color: var(--paper); border-bottom: 1px solid var(--hairline-2); }
+        .footer-meta { font-family: var(--font-data); font-size: 0.8rem; color: var(--paper-dim); display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; text-align: right; }
+        .footer-meta a { color: var(--paper-dim); }
+        .footer-meta a:hover, .footer-meta a:focus-visible { color: var(--accent); }
+
+        /* --- COMMAND PALETTE --- */
+        .cmd-overlay { position: fixed; inset: 0; background: rgba(var(--panel-rgb), 0.75); backdrop-filter: blur(3px); z-index: 10010; display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh; }
+        .cmd-overlay[hidden] { display: none; }
+        .cmd-panel { width: min(560px, 90vw); background: var(--blueprint-mid); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); overflow: hidden; }
+        .cmd-input-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--hairline-2); }
+        .cmd-prompt { font-family: var(--font-data); color: var(--accent); font-size: 0.8rem; }
+        .cmd-input { flex: 1; background: none; border: none; outline: none; color: var(--paper); font-family: var(--font-data); font-size: 0.95rem; }
+        .cmd-input::placeholder { color: var(--paper-dim); }
+        .cmd-list { list-style: none; max-height: 320px; overflow-y: auto; }
+        .cmd-item { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.1rem; cursor: pointer; font-family: var(--font-data); font-size: 0.85rem; color: var(--paper); }
+        .cmd-item .cmd-hint { color: var(--paper-dim); font-size: 0.75rem; }
+        .cmd-item.cmd-active, .cmd-item:hover { background: rgba(255,90,60,0.14); }
+        .cmd-empty { padding: 1rem 1.1rem; color: var(--paper-dim); font-family: var(--font-data); font-size: 0.85rem; }
+        .cmd-footer { padding: 0.6rem 1.1rem; font-family: var(--font-data); font-size: 0.68rem; color: var(--paper-dim); border-top: 1px solid var(--hairline-2); }
+
+        /* --- TOAST --- */
+        .toast-container { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 10060; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; pointer-events: none; max-width: 90vw; }
+        .toast {
+            background: var(--blueprint-mid); border: 1px solid var(--accent); color: var(--paper);
+            font-family: var(--font-data); font-size: 0.82rem; padding: 0.6rem 1rem; border-radius: 4px;
+            opacity: 0; transform: translateY(8px); transition: opacity 0.25s, transform 0.25s; text-align: center;
+        }
+        .toast-show { opacity: 1; transform: translateY(0); }
+
+        /* --- STAMP EASTER EGG --- */
+        .stamp-overlay { position: fixed; inset: 0; z-index: 10050; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.25s; }
+        .stamp-overlay-show { opacity: 1; visibility: visible; }
+        .stamp-overlay-mark {
+            display: flex; flex-direction: column; align-items: center; gap: 0.4rem; color: var(--accent);
+            border: 6px double var(--accent); border-radius: 16px; padding: 1.5rem 2.5rem;
+            font-family: var(--font-display); font-weight: 900; font-size: clamp(1.6rem, 6vw, 3.2rem);
+            text-transform: uppercase; background: rgba(var(--panel-rgb), 0.92);
+            transform: rotate(-8deg) scale(0.6); transition: transform 0.3s;
+        }
+        .stamp-overlay-show .stamp-overlay-mark { transform: rotate(-8deg) scale(1); }
+
+        @media (max-width: 1000px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            table.spec-table tbody th { width: auto; }
+        }
+        @media (max-width: 720px) {
+            .tb-brand, .tb-rev { display: none; }
+            .tb-name, .tb-btn-label { display: none; }
+            .tb-cell, .tb-btn { padding: 0.6rem 0.9rem; }
+            .scroll-hint { display: block; }
+            table.spec-table tbody tr, table.spec-table tbody th, table.spec-table tbody td { display: block; width: 100%; }
+            table.spec-table tbody th { border-right: none; padding-bottom: 0.5rem; }
+            table.spec-table tbody td { padding-top: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .status-dot { animation: none; }
+            .stamp, .cta-stamp, .schematic-svg .node-callout, .schematic-svg .label-main,
+            .stamp-overlay, .stamp-overlay-mark, .toast, body { transition: none; }
+        }
+
+        @media print {
+            body { background: #fff; color: #000; background-image: none; }
+            .sheet-frame, .crop-mark, .progress-rail, .title-block, .skip-link, .scroll-hint,
+            .cmd-overlay, .toast-container, .stamp-overlay, .order-actions, .copy-btn { display: none; }
+            .hero-grid, .order-card, .fig-card, .edu-card, table.spec-table, .table-wrap, .stat-strip { background: #fff; border-color: #999; }
+            .hero-title, .fig-title, .sheet-title, .edu-title { color: #000; }
+            .stamp { color: #000; border-color: #000; }
+            .stamp-main, .stat-num-wrap { color: #000; }
+            a { color: #000; text-decoration: underline; }
+            .cta-stamp { color: #000; border-color: #000; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="sheet-frame" aria-hidden="true"></div>
+    <div class="crop-mark cm-tl" aria-hidden="true"></div>
+    <div class="crop-mark cm-tr" aria-hidden="true"></div>
+    <div class="crop-mark cm-bl" aria-hidden="true"></div>
+    <div class="crop-mark cm-br" aria-hidden="true"></div>
+
+    <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+    <header class="title-block">
+        <a href="#sheet-01" class="tb-cell tb-brand" aria-label="Drawing number GVC-2026, back to top">
+            <span class="tb-label">Dwg No.</span>
+            <span class="tb-value">GVC-2026</span>
+        </a>
+        <nav class="tb-nav" aria-label="Drawing sheets">
+            <a href="#sheet-01" class="tb-cell tb-sheet" data-sheet="sheet-01"><span class="tb-num">01</span><span class="tb-name">Profile</span></a>
+            <a href="#sheet-02" class="tb-cell tb-sheet" data-sheet="sheet-02"><span class="tb-num">02</span><span class="tb-name">Specifications</span></a>
+            <a href="#sheet-03" class="tb-cell tb-sheet" data-sheet="sheet-03"><span class="tb-num">03</span><span class="tb-name">Modules</span></a>
+            <a href="#sheet-04" class="tb-cell tb-sheet" data-sheet="sheet-04"><span class="tb-num">04</span><span class="tb-name">Standards</span></a>
+        </nav>
+        <button type="button" id="paletteBtn" class="tb-btn palette-trigger" aria-label="Open command palette (Control or Command plus K)">⌘K</button>
+        <button type="button" id="themeToggle" class="tb-btn" aria-pressed="false">
+            <span class="tb-btn-icon" aria-hidden="true">◐</span><span class="tb-btn-label">Diazo</span>
+        </button>
+        <span class="tb-cell tb-rev">
+            <span class="tb-label">Rev</span>
+            <span class="tb-value">A</span>
+        </span>
+        <a href="mailto:corpuzgeronvincent@gmail.com" class="tb-hire">HIRE →</a>
+    </header>
+
+    <main id="main-content">
+
+        <section class="sheet" id="sheet-01" aria-labelledby="sheet-01-heading">
+            <div class="hero-grid">
+                <div>
+                    <div class="status-tag">STATUS: NEW GRADUATE — ENTRY LEVEL</div>
+                    <h1 id="sheet-01-heading" class="hero-title">Geron Vincent A. Corpuz</h1>
+                    <div class="hero-subtitle">BS in Computer Engineering · Dean's Lister (2023–2024)</div>
+
+                    <ul class="hero-list">
+                        <li>Engineered for hardware/software troubleshooting, end-user support, and enterprise IT operations.</li>
+                        <li>Designed to resolve complex technical bottlenecks and manage ITSM Helpdesk ticketing queues.</li>
+                        <li>Combines robust systemic troubleshooting with a customer-centric operational approach.</li>
+                    </ul>
+
+                    <div class="stat-strip">
+                        <div class="stat">
+                            <div class="stat-num-wrap"><span class="stat-num" data-count-to="20">0</span>%</div>
+                            <div class="stat-label">Faster ticket resolution</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num-wrap"><span class="stat-num" data-count-to="5">0</span></div>
+                            <div class="stat-label">Certifications earned</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num-wrap"><span class="stat-num" data-count-to="3">0</span></div>
+                            <div class="stat-label">Major modules shipped</div>
+                        </div>
+                    </div>
+
+                    <div class="schematic-wrap">
+                        <svg class="schematic-svg" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram linking the core profile to four skill domains: tier one and two support with a 20 percent reduction in resolution time, network operations spanning LAN, WLAN and VLAN, hardware integration across PC, mobile and peripherals, and applied AI and automation using Python and C plus plus.">
+                            <g class="trace">
+                                <path d="M280 100 H320 V220 H350"/>
+                                <path d="M620 100 H580 V220 H550"/>
+                                <path d="M280 400 H320 V280 H350"/>
+                                <path d="M620 400 H580 V280 H550"/>
+                            </g>
+                            <g class="junction">
+                                <circle cx="280" cy="100" r="5"/>
+                                <circle cx="350" cy="220" r="5"/>
+                                <circle cx="620" cy="100" r="5"/>
+                                <circle cx="550" cy="220" r="5"/>
+                                <circle cx="280" cy="400" r="5"/>
+                                <circle cx="350" cy="280" r="5"/>
+                                <circle cx="620" cy="400" r="5"/>
+                                <circle cx="550" cy="280" r="5"/>
+                            </g>
+                            <g class="node">
+                                <rect class="node-center" x="350" y="190" width="200" height="120" rx="6"/>
+                                <text class="label-main" x="450" y="245" text-anchor="middle" font-size="21">G.V. CORPUZ</text>
+                                <text class="label-sub" x="450" y="266" text-anchor="middle" font-size="12">SYSTEMS PROFILE</text>
+                                <text class="label-sub" x="450" y="283" text-anchor="middle" font-size="12">ENTRY LEVEL</text>
+                            </g>
+                            <g class="callout">
+                                <rect class="node-callout" x="40" y="50" width="240" height="100" rx="4"/>
+                                <text class="label-main" x="60" y="90" font-size="17">TIER 1/2 SUPPORT</text>
+                                <text class="label-sub" x="60" y="115" font-size="13">-20% avg. resolution time</text>
+                            </g>
+                            <g class="callout">
+                                <rect class="node-callout" x="620" y="50" width="240" height="100" rx="4"/>
+                                <text class="label-main" x="640" y="90" font-size="17">NETWORK OPS</text>
+                                <text class="label-sub" x="640" y="115" font-size="13">LAN · WLAN · VLAN</text>
+                            </g>
+                            <g class="callout">
+                                <rect class="node-callout" x="40" y="350" width="240" height="100" rx="4"/>
+                                <text class="label-main" x="60" y="390" font-size="17">HARDWARE INTEG.</text>
+                                <text class="label-sub" x="60" y="415" font-size="13">PC · Mobile · Peripherals</text>
+                            </g>
+                            <g class="callout">
+                                <rect class="node-callout" x="620" y="350" width="240" height="100" rx="4"/>
+                                <text class="label-main" x="640" y="390" font-size="17">APPLIED AI + AUTO.</text>
+                                <text class="label-sub" x="640" y="415" font-size="13">Python · C/C++</text>
+                            </g>
+                        </svg>
+                        <div class="scroll-hint">← Scroll to view full schematic →</div>
+                    </div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        SYSTEM ONLINE — AVAILABLE FOR DEPLOYMENT
+                    </div>
+                    <div class="order-clock" id="localClock">--:-- PHT</div>
+                    <div class="order-heading">Ordering Information</div>
+                    <dl class="order-info">
+                        <dt>Location</dt><dd>San Mateo, Isabela</dd>
+                        <dt>Phone</dt>
+                        <dd class="dd-with-btn">
+                            <a href="tel:+639391160072">+63 939 116 0072</a>
+                            <button type="button" class="copy-btn" data-copy="+639391160072" data-copy-msg="Phone number copied" aria-label="Copy phone number">Copy</button>
+                        </dd>
+                        <dt>Phone (Alt)</dt><dd><a href="tel:+639524574582">0952 457 4582</a></dd>
+                        <dt>Email</dt>
+                        <dd class="dd-with-btn">
+                            <a href="mailto:corpuzgeronvincent@gmail.com">corpuzgeronvincent@gmail.com</a>
+                            <button type="button" class="copy-btn" data-copy="corpuzgeronvincent@gmail.com" data-copy-msg="Email copied" aria-label="Copy email address">Copy</button>
+                        </dd>
+                        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/geron-vincent-corpuz-197076410" target="_blank" rel="noopener noreferrer">View profile ↗</a></dd>
+                    </dl>
+                    <a href="mailto:corpuzgeronvincent@gmail.com" class="cta-stamp">✓ APPROVED FOR HIRE</a>
+                    <div class="order-actions">
+                        <button type="button" id="vcardBtn" class="ghost-btn">+ Add to Contacts (.vcf)</button>
+                        <button type="button" class="ghost-btn palette-trigger">⌘K Quick Commands</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sheet" id="sheet-02" aria-labelledby="sheet-02-heading">
+            <div class="sheet-eyebrow">Sheet 02 / 04</div>
+            <h2 id="sheet-02-heading" class="sheet-title">Technical Specifications</h2>
+            <div class="table-wrap">
+                <table class="spec-table">
+                    <caption class="sr-only">Technical specification categories and associated tools and skills</caption>
+                    <thead><tr><th scope="col">Category</th><th scope="col">Capabilities</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">IT Infrastructure &amp; Support</th>
+                            <td><ul class="tag-list"><li>Helpdesk Ticketing</li><li>ITSM</li><li>Remote Diagnostics</li><li>Automated OS Imaging</li><li>Active Directory Admin</li></ul></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Networking Capabilities</th>
+                            <td><ul class="tag-list"><li>LAN/WLAN Troubleshooting</li><li>TCP/IP &amp; DNS/DHCP</li><li>VLAN Segmentation</li><li>Wireless Optimization</li></ul></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Hardware Integration</th>
+                            <td><ul class="tag-list"><li>PC Diagnostics</li><li>Mobile Device Admin</li><li>Telemetry &amp; Sensors</li><li>Print &amp; Peripheral Config</li></ul></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Software / Development</th>
+                            <td><ul class="tag-list"><li>Windows OS</li><li>Endpoint Security</li><li>C/C++</li><li>Python (Automation)</li><li>Applied AI</li><li>HTML/CSS</li></ul></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="sheet" id="sheet-03" aria-labelledby="sheet-03-heading">
+            <div class="sheet-eyebrow">Sheet 03 / 04</div>
+            <h2 id="sheet-03-heading" class="sheet-title">Modules &amp; Operational History</h2>
+            <div class="fig-grid">
+                <article class="fig-card">
+                    <div class="fig-tag">FIG. 01</div>
+                    <h3 class="fig-title">IT Support Assistant Intern (OJT)</h3>
+                    <div class="fig-meta">Foundever · Baguio City · Jan–Apr 2026</div>
+                    <p>Provided Tier 1 and Tier 2 technical support via remote and on-site channels, diagnosing hardware, software, and network issues.</p>
+                    <p class="fig-highlight">Achieved a 20% reduction in average ticket resolution time.</p>
+                    <p>Executed enterprise-wide workstation setups and automated OS image deployments. Managed the ITSM Helpdesk ticketing queue to elevate end-user satisfaction. Engineered data center cable topologies and optimized wireless bandwidth.</p>
+                </article>
+                <article class="fig-card">
+                    <div class="fig-tag">FIG. 02</div>
+                    <h3 class="fig-title">HydroSmart Thesis</h3>
+                    <div class="fig-meta">Lead Developer · Ifugao, PH · 2025–2026</div>
+                    <p>Designed an automated solar-powered water purification platform, configuring cloud-based telemetry and real-time network monitoring dashboards. Coordinated analytical validation and system precision testing to ensure reliable data transmission and continuous operational uptime.</p>
+                </article>
+                <article class="fig-card">
+                    <div class="fig-tag">FIG. 03</div>
+                    <h3 class="fig-title">Software App Inventory System</h3>
+                    <div class="fig-meta">Project Lead · Regional Academic Conf. · Oct 2025</div>
+                    <p>Developed a centralized IT asset management platform to streamline software inventory tracking, endpoint license compliance, and application deployments. Presented system methodologies and technical troubleshooting documentation.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="sheet" id="sheet-04" aria-labelledby="sheet-04-heading">
+            <div class="sheet-eyebrow">Sheet 04 / 04</div>
+            <h2 id="sheet-04-heading" class="sheet-title">Verified Standards &amp; Foundations</h2>
+            <div class="edu-card">
+                <div class="edu-block">
+                    <span class="tb-label">Core Educational Foundation</span>
+                    <div class="edu-title">BS in Computer Engineering</div>
+                    <div class="edu-meta">Ifugao State University · May 2026</div>
+                </div>
+                <div class="edu-block">
+                    <span class="tb-label">Preparatory Foundation</span>
+                    <div class="edu-title">Senior High School (STEM)</div>
+                    <div class="edu-meta">Eveland Christian College · 2022</div>
+                </div>
+            </div>
+
+            <div class="stamp-group-title">Certifications</div>
+            <div class="stamp-grid">
+                <div class="stamp" style="--rot: -6deg;"><span class="stamp-top">Verified</span><span class="stamp-main">Google IT<br>Support</span><span class="stamp-bottom">Course 1</span></div>
+                <div class="stamp" style="--rot: 4deg;"><span class="stamp-top">Verified</span><span class="stamp-main">TESDA<br>CSS NC II</span><span class="stamp-bottom">May 2026</span></div>
+                <div class="stamp" style="--rot: -3deg;"><span class="stamp-top">Verified</span><span class="stamp-main">Cisco<br>Networking &amp; IoT</span><span class="stamp-bottom">Industrial</span></div>
+                <div class="stamp" style="--rot: 7deg;"><span class="stamp-top">Verified</span><span class="stamp-main">DICT<br>Cloud Computing</span><span class="stamp-bottom">Certificate</span></div>
+                <div class="stamp" style="--rot: -5deg;"><span class="stamp-top">Verified</span><span class="stamp-main">MATLAB<br>Student Cert.</span><span class="stamp-bottom">MathWorks</span></div>
+            </div>
+
+            <div class="stamp-group-title">Seminars &amp; Conferences</div>
+            <div class="stamp-grid">
+                <div class="stamp stamp--rect" style="--rot: 3deg;"><span class="stamp-top">Attended</span><span class="stamp-main">Machine Learning &amp; Deep Learning</span></div>
+                <div class="stamp stamp--rect" style="--rot: -2deg;"><span class="stamp-top">Attended</span><span class="stamp-main">Embedded Intelligence</span></div>
+                <div class="stamp stamp--rect" style="--rot: 4deg;"><span class="stamp-top">Attended</span><span class="stamp-main">CompTIA Technology Summit</span></div>
+                <div class="stamp stamp--rect" style="--rot: -3deg;"><span class="stamp-top">Attended</span><span class="stamp-main">Smart City Systems Architecture</span></div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="rev-history">
+                <div class="rev-history-title">Revision History</div>
+                <table class="rev-table">
+                    <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Description</th></tr></thead>
+                    <tbody><tr><td>A</td><td>07.2026</td><td>Initial release</td></tr></tbody>
+                </table>
+            </div>
+            <div class="footer-meta">
+                <span>© 2026 Geron Vincent A. Corpuz</span>
+                <a href="#sheet-01">Back to top ↑</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <div class="cmd-overlay" id="cmdPalette" hidden>
+        <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+            <div class="cmd-input-row">
+                <span class="cmd-prompt" aria-hidden="true">⌘K</span>
+                <input type="text" id="cmdInput" class="cmd-input" placeholder="Type a command…" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list" autocomplete="off">
+            </div>
+            <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+            <div class="cmd-footer">↑↓ navigate · ↵ select · esc close</div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="stamp-overlay" id="stampOverlay" aria-hidden="true">
+        <div class="stamp-overlay-mark"><span>✓ Approved</span></div>
+    </div>
+
+    <script>
+    (function () {
+        'use strict';
+        var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---------- Scroll progress ---------- */
+        var fill = document.getElementById('progressFill');
+        function updateProgress() {
+            var el = document.documentElement;
+            var max = el.scrollHeight - el.clientHeight;
+            var pct = max > 0 ? (el.scrollTop / max) * 100 : 0;
+            if (fill) fill.style.width = pct + '%';
+        }
+        document.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+
+        /* ---------- Active sheet nav ---------- */
+        var sheets = document.querySelectorAll('.sheet');
+        var navCells = document.querySelectorAll('.tb-sheet');
+        if ('IntersectionObserver' in window && sheets.length) {
+            var navObs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        var id = entry.target.id;
+                        navCells.forEach(function (cell) {
+                            cell.classList.toggle('is-active', cell.getAttribute('data-sheet') === id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+            sheets.forEach(function (s) { navObs.observe(s); });
+        }
+
+        /* ---------- Theme toggle ---------- */
+        var THEME_KEY = 'gvc-theme';
+        var themeToggle = document.getElementById('themeToggle');
+        function applyTheme(theme) {
+            var iconEl = themeToggle ? themeToggle.querySelector('.tb-btn-icon') : null;
+            var labelEl = themeToggle ? themeToggle.querySelector('.tb-btn-label') : null;
+            if (theme === 'diazo') {
+                document.documentElement.setAttribute('data-theme', 'diazo');
+                if (iconEl) iconEl.textContent = '◑';
+                if (labelEl) labelEl.textContent = 'Cyanotype';
+                if (themeToggle) themeToggle.setAttribute('aria-pressed', 'true');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                if (iconEl) iconEl.textContent = '◐';
+                if (labelEl) labelEl.textContent = 'Diazo';
+                if (themeToggle) themeToggle.setAttribute('aria-pressed', 'false');
+            }
+        }
+        var storedTheme = null;
+        try { storedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+        applyTheme(storedTheme === 'diazo' ? 'diazo' : 'cyanotype');
+        function toggleTheme() {
+            var isDiazo = document.documentElement.getAttribute('data-theme') === 'diazo';
+            var next = isDiazo ? 'cyanotype' : 'diazo';
+            applyTheme(next);
+            try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        }
+        if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+
+        /* ---------- Toast ---------- */
+        var toastContainer = document.getElementById('toastContainer');
+        function showToast(msg) {
+            if (!toastContainer) return;
+            var t = document.createElement('div');
+            t.className = 'toast';
+            t.textContent = msg;
+            toastContainer.appendChild(t);
+            requestAnimationFrame(function () { t.classList.add('toast-show'); });
+            setTimeout(function () {
+                t.classList.remove('toast-show');
+                setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, prefersReduced ? 0 : 300);
+            }, 2400);
+        }
+
+        /* ---------- Clipboard ---------- */
+        function copyText(text, successMsg) {
+            function fallback() {
+                var ta = document.createElement('textarea');
+                ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('Copy failed: ' + text); }
+                document.body.removeChild(ta);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () { showToast(successMsg); }).catch(fallback);
+            } else { fallback(); }
+        }
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                copyText(btn.getAttribute('data-copy'), btn.getAttribute('data-copy-msg') || 'Copied');
+            });
+        });
+
+        /* ---------- vCard ---------- */
+        function downloadVCard() {
+            var lines = [
+                'BEGIN:VCARD', 'VERSION:3.0',
+                'N:Corpuz;Geron Vincent;;;', 'FN:Geron Vincent A. Corpuz',
+                'TITLE:IT Support / Computer Engineer',
+                'TEL;TYPE=CELL:+639391160072', 'TEL;TYPE=CELL:+639524574582',
+                'EMAIL:corpuzgeronvincent@gmail.com',
+                'URL:https://www.linkedin.com/in/geron-vincent-corpuz-197076410',
+                'ADR;TYPE=WORK:;;San Mateo;Isabela;;Philippines',
+                'END:VCARD'
+            ];
+            var blob = new Blob([lines.join('\r\n')], { type: 'text/vcard' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url; a.download = 'geron-corpuz.vcf';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            showToast('Contact card downloaded');
+        }
+        var vcardBtn = document.getElementById('vcardBtn');
+        if (vcardBtn) vcardBtn.addEventListener('click', downloadVCard);
+
+        /* ---------- Stamp easter egg ---------- */
+        var stampOverlay = document.getElementById('stampOverlay');
+        var stampTimer = null;
+        function triggerStamp() {
+            if (!stampOverlay) return;
+            stampOverlay.classList.add('stamp-overlay-show');
+            if (stampTimer) clearTimeout(stampTimer);
+            stampTimer = setTimeout(function () { stampOverlay.classList.remove('stamp-overlay-show'); }, prefersReduced ? 900 : 1800);
+            showToast('Easter egg found — nice attention to detail.');
+        }
+        var keyBuffer = '';
+        document.addEventListener('keydown', function (e) {
+            var tag = (document.activeElement && document.activeElement.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+            if (e.key && e.key.length === 1) {
+                keyBuffer = (keyBuffer + e.key).slice(-4).toLowerCase();
+                if (keyBuffer === 'hire') { triggerStamp(); keyBuffer = ''; }
+            }
+        });
+
+        /* ---------- Local time clock ---------- */
+        var clockEl = document.getElementById('localClock');
+        function updateClock() {
+            if (!clockEl) return;
+            try {
+                var fmt = new Intl.DateTimeFormat('en-PH', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Manila' });
+                clockEl.textContent = 'Local time: ' + fmt.format(new Date()) + ' PHT';
+            } catch (e) { /* leave default */ }
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        /* ---------- Stat counters ---------- */
+        var statEls = document.querySelectorAll('.stat-num');
+        function animateCount(el) {
+            var target = parseInt(el.getAttribute('data-count-to'), 10) || 0;
+            if (prefersReduced) { el.textContent = target; return; }
+            var start = null, duration = 900;
+            function step(ts) {
+                if (!start) start = ts;
+                var progress = Math.min((ts - start) / duration, 1);
+                el.textContent = Math.round(progress * target);
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+        if (statEls.length) {
+            if ('IntersectionObserver' in window) {
+                var statObs = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) { animateCount(entry.target); statObs.unobserve(entry.target); }
+                    });
+                }, { threshold: 0.6 });
+                statEls.forEach(function (el) { statObs.observe(el); });
+            } else {
+                statEls.forEach(function (el) { el.textContent = el.getAttribute('data-count-to'); });
+            }
+        }
+
+        /* ---------- Command palette ---------- */
+        function scrollToId(id) {
+            var el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        }
+        var commands = [
+            { label: 'Go to Profile', hint: 'Sheet 01', action: function () { scrollToId('sheet-01'); } },
+            { label: 'Go to Specifications', hint: 'Sheet 02', action: function () { scrollToId('sheet-02'); } },
+            { label: 'Go to Modules', hint: 'Sheet 03', action: function () { scrollToId('sheet-03'); } },
+            { label: 'Go to Standards', hint: 'Sheet 04', action: function () { scrollToId('sheet-04'); } },
+            { label: 'Copy email address', hint: 'corpuzgeronvincent@gmail.com', action: function () { copyText('corpuzgeronvincent@gmail.com', 'Email copied'); } },
+            { label: 'Copy phone number', hint: '+63 939 116 0072', action: function () { copyText('+639391160072', 'Phone number copied'); } },
+            { label: 'Call now', hint: '+63 939 116 0072', action: function () { window.location.href = 'tel:+639391160072'; } },
+            { label: 'Open LinkedIn', hint: 'linkedin.com/in/geron-...', action: function () { window.open('https://www.linkedin.com/in/geron-vincent-corpuz-197076410', '_blank', 'noopener'); } },
+            { label: 'Download contact card', hint: '.vcf', action: downloadVCard },
+            { label: 'Export / Print PDF', hint: 'Ctrl/Cmd + P', action: function () { window.print(); } },
+            { label: 'Toggle print mode', hint: 'Cyanotype ⇄ Diazo', action: toggleTheme },
+            { label: 'Stamp it', hint: 'easter egg', action: triggerStamp }
+        ];
+        if (navigator.share) {
+            commands.push({
+                label: 'Share profile', hint: 'native share', action: function () {
+                    navigator.share({ title: 'Geron V. Corpuz', text: 'IT support & computer engineering — GVC-2026', url: window.location.href }).catch(function () {});
+                }
+            });
+        }
+
+        var palette = document.getElementById('cmdPalette');
+        var paletteInput = document.getElementById('cmdInput');
+        var paletteList = document.getElementById('cmdList');
+        var lastFocused = null;
+        var activeIndex = 0;
+        var filtered = commands.slice();
+
+        function renderList() {
+            paletteList.innerHTML = '';
+            if (!filtered.length) {
+                var empty = document.createElement('li');
+                empty.className = 'cmd-empty';
+                empty.textContent = 'No matching commands';
+                paletteList.appendChild(empty);
+                paletteInput.setAttribute('aria-activedescendant', '');
+                return;
+            }
+            filtered.forEach(function (cmd, i) {
+                var li = document.createElement('li');
+                li.className = 'cmd-item' + (i === activeIndex ? ' cmd-active' : '');
+                li.setAttribute('role', 'option');
+                li.setAttribute('id', 'cmd-item-' + i);
+                var labelSpan = document.createElement('span');
+                labelSpan.className = 'cmd-label';
+                labelSpan.textContent = cmd.label;
+                var hintSpan = document.createElement('span');
+                hintSpan.className = 'cmd-hint';
+                hintSpan.textContent = cmd.hint || '';
+                li.appendChild(labelSpan);
+                li.appendChild(hintSpan);
+                li.addEventListener('click', function () { runCommand(i); });
+                paletteList.appendChild(li);
+            });
+            paletteInput.setAttribute('aria-activedescendant', 'cmd-item-' + activeIndex);
+        }
+
+        function runCommand(i) {
+            var cmd = filtered[i];
+            closePalette();
+            if (cmd) setTimeout(cmd.action, 10);
+        }
+
+        function openPalette() {
+            lastFocused = document.activeElement;
+            filtered = commands.slice();
+            activeIndex = 0;
+            if (paletteInput) paletteInput.value = '';
+            renderList();
+            if (palette) palette.hidden = false;
+            document.body.style.overflow = 'hidden';
+            var mainEl = document.getElementById('main-content');
+            var headerEl = document.querySelector('.title-block');
+            if (mainEl) mainEl.setAttribute('aria-hidden', 'true');
+            if (headerEl) headerEl.setAttribute('aria-hidden', 'true');
+            if (paletteInput) paletteInput.focus();
+        }
+        function closePalette() {
+            if (palette) palette.hidden = true;
+            document.body.style.overflow = '';
+            var mainEl = document.getElementById('main-content');
+            var headerEl = document.querySelector('.title-block');
+            if (mainEl) mainEl.removeAttribute('aria-hidden');
+            if (headerEl) headerEl.removeAttribute('aria-hidden');
+            if (lastFocused && lastFocused.focus) lastFocused.focus();
+        }
+        function isPaletteOpen() { return palette && !palette.hidden; }
+
+        document.querySelectorAll('.palette-trigger').forEach(function (btn) {
+            btn.addEventListener('click', openPalette);
+        });
+        if (palette) {
+            palette.addEventListener('click', function (e) { if (e.target === palette) closePalette(); });
+        }
+        if (paletteInput) {
+            paletteInput.addEventListener('input', function () {
+                var q = paletteInput.value.toLowerCase();
+                filtered = commands.filter(function (c) { return c.label.toLowerCase().indexOf(q) !== -1; });
+                activeIndex = 0;
+                renderList();
+            });
+        }
+        document.addEventListener('keydown', function (e) {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                isPaletteOpen() ? closePalette() : openPalette();
+                return;
+            }
+            if (!isPaletteOpen()) return;
+            if (e.key === 'Escape') { closePalette(); }
+            else if (e.key === 'ArrowDown') { e.preventDefault(); if (filtered.length) { activeIndex = Math.min(activeIndex + 1, filtered.length - 1); renderList(); } }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); if (filtered.length) { activeIndex = Math.max(activeIndex - 1, 0); renderList(); } }
+            else if (e.key === 'Enter') { e.preventDefault(); if (filtered.length) runCommand(activeIndex); }
+        });
+
+        /* ---------- Onboarding nudge ---------- */
+        setTimeout(function () { showToast('Tip: press ⌘K (or the button above) for quick actions'); }, 1600);
+
+    })();
+    </script>
+</body>
+</html>
